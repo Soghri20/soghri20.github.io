@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Démo : site de location de voitures</title>
+<meta name="description" content="Tapez le nom de votre agence et voyez votre futur site."><link rel="canonical" href="https://soghri20.github.io/location/">
+<meta property="og:type" content="website"><meta property="og:title" content="Démo : site de location de voitures"><meta property="og:description" content="Tapez le nom de votre agence et voyez votre futur site."><meta property="og:url" content="https://soghri20.github.io/location/"><meta property="og:image" content="https://soghri20.github.io/location/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2314110d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27none%27 stroke=%27%23ffc21f%27 stroke-width=%275%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Anton;src:url(img/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(img/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#ffc21f}@property --big{syntax:"<color>";inherits:true;initial-value:#ee3d17}@property --ink{syntax:"<color>";inherits:true;initial-value:#1d0f07}
+:root{color-scheme:light;--bg:#ffc21f;--big:#ee3d17;--ink:#1d0f07;--dark:#1d0f07;--pale:#fff6df;transition:--bg .7s,--big .7s,--ink .7s}
+[data-c="0"]{--bg:#ffa9c6;--big:#c00f3d;--ink:#2c0413;--dark:#2c0413;--pale:#fff0f5}[data-c="2"]{--bg:#2337dc;--big:#ffb9d6;--ink:#fff;--dark:#0a1150;--pale:#eef0ff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hanken,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2,.an{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.06}h2{font-size:clamp(40px,7vw,92px);text-wrap:balance}
+.in{padding-inline:max(18px,4vw)}.sec{padding-block:clamp(64px,9vw,130px)}img{display:block;max-width:100%}
+button,input,select{font:inherit;font-size:16px;min-height:48px;color:inherit}button{cursor:pointer}a{color:inherit}
+.btn{display:inline-block;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;padding:13px 30px;text-decoration:none;text-align:center;transition:transform .2s}.btn:hover{transform:scale(1.05) rotate(-1.5deg)}.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){:root,*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.try{background:var(--dark);color:#fff;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding-block:8px;font-size:15px}.try input{background:#fff;color:#111;border:0;border-radius:99px;padding:6px 20px;min-height:44px;width:min(270px,100%)}
+nav{display:flex;align-items:center;gap:26px;padding-block:16px;font-weight:600}nav b{font-size:21px;font-weight:800;margin-right:auto;overflow-wrap:anywhere}nav a{text-decoration:none;padding:9px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.stage{container-type:inline-size;position:relative;overflow:clip;overflow-clip-margin:4px}.st{position:relative;height:39cqw}
+.word{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;color:var(--big);font-size:31cqw;line-height:1.02;overflow:clip;padding-inline:3.4cqw;height:33cqw}.word span{display:block;line-height:1.02}
+.cars i{position:absolute;bottom:.4cqw;left:18%;width:64%;height:4.5cqw;background:radial-gradient(closest-side,#0009,#0000)}.cars img{position:absolute;bottom:2cqw;left:21%;width:58%;visibility:hidden}.cars img.on{visibility:visible}.cars img:nth-of-type(3){width:66%;left:17%}
+.low{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px 30px;align-items:center;padding-block:18px 30px}.low h1{font-size:clamp(21px,2.1vw,28px);line-height:1.2;font-weight:700;max-width:17em;text-wrap:balance}
+.pick{display:flex;gap:8px}.pick button{border:2px solid var(--ink);background:none;border-radius:99px;padding:6px 20px;font-weight:700;transition:background .3s,color .3s}.pick [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pr{display:flex;gap:22px;align-items:center;justify-content:end}.pr p{font-size:clamp(36px,4vw,54px);line-height:1.05;white-space:nowrap}.pr small{font:600 15px Hanken,Arial,sans-serif;text-transform:none}
+@media(max-width:860px){.low{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.pick{order:-1}.pr{justify-content:center;flex-wrap:wrap}nav a:not(:last-of-type){display:none}}
+@media(max-width:600px){.st{height:88cqw}.word{height:74cqw}.word span{transform:scaleY(2.2);transform-origin:0 0}.cars img{width:94%;left:3%}.cars img:nth-of-type(3){width:98%;left:1%}.cars i{left:4%;width:92%;height:8cqw}.pick button{padding:6px 15px}}
+</style>
+<div class="try in"><label for="ag">Démo. Tapez le nom de votre agence :</label><input id="ag" maxlength="26" autocomplete="organization" placeholder="Votre Agence"></div>
+<nav class="in"><b data-n>Votre Agence</b><a href="#voitures">Voitures</a><a href="#conditions">Conditions</a><a href="#reserver">Réserver</a></nav>
+<header><div class="stage"><div class="st"><div class="word an" id="word" aria-hidden="true"></div><div class="cars" id="cars"><i></i><img src="img/car-citadine.webp" alt="Citadine noire"><img class="on" src="img/car-berline.webp" alt="Berline bleue"><img src="img/car-suv.webp" alt="SUV blanc"></div></div></div>
+<div class="low in"><h1>Location de voitures à Casablanca, réservée sur WhatsApp</h1><div class="pick" id="pick" role="group" aria-label="Choisir une voiture"><button type="button" data-i="0" aria-pressed="false">Citadine</button><button type="button" data-i="1" aria-pressed="true">Berline</button><button type="button" data-i="2" aria-pressed="false">SUV</button></div><div class="pr"><p class="an"><span id="pj">600 DH</span> <small>par jour</small></p><a class="btn" href="#reserver">Réserver</a></div></div></header>
+<style>
+main{overflow-x:clip}.run{background:var(--big);color:var(--bg);overflow:clip;padding-block:14px;transform:rotate(-1.6deg) scale(1.03)}.run div{display:flex;gap:.45em;white-space:nowrap;width:max-content;font-size:clamp(54px,10vw,140px);line-height:1.2;will-change:transform}
+.pile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,70px);gap:0}.pile button{all:unset;cursor:pointer;display:block;background:#fff;color:#1a1210;padding:12px 12px 18px;box-shadow:0 18px 40px #0004;transition:transform .5s cubic-bezier(.2,1.3,.4,1);transform:rotate(var(--r)) translateY(var(--y))}.pile button:hover,.pile button:focus-visible{transform:rotate(0) scale(1.05);z-index:3;position:relative}.pile button:focus-visible{outline:4px solid var(--ink)}.pile img{width:100%;aspect-ratio:1;object-fit:cover}.pile button:nth-child(1){--r:-5deg;--y:10px}.pile button:nth-child(2){--r:2.5deg;--y:-14px}.pile button:nth-child(3){--r:-2deg;--y:18px}.pile h3{font-size:clamp(24px,3vw,40px);margin-top:12px}.pile p{font-size:15px}
+@media(max-width:700px){.pile{grid-template-columns:minmax(0,1fr);gap:26px;padding-inline:6px}.pile img{aspect-ratio:3/2}.pile button{--y:0px!important}}
+</style>
+<main><div class="run an" aria-hidden="true"><div id="run"></div></div>
+<section class="sec in" id="voitures"><h2>Prenez les clés</h2><div class="pile" id="liste"></div></section>
+<style>
+.book{background:var(--dark);color:#fff}.book :focus-visible{outline-color:#fff}.bk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(34px,6vw,90px);align-items:end;margin-top:36px}form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-weight:600;font-size:15px}form label{display:grid;gap:6px}form input,form select{width:100%;background:#fff;color:#111;border:0;border-radius:14px;padding:10px 16px;min-height:54px;font-weight:400}form label:last-child{grid-column:1/-1}
+.tot{font-size:clamp(80px,14vw,190px);line-height:1.08;color:var(--tc);white-space:nowrap;margin-top:22px}.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 5vw;align-items:end;margin-top:26px}.sum img{width:min(100%,560px);justify-self:end}@media(max-width:700px){.sum{grid-template-columns:minmax(0,1fr)}.sum img{justify-self:start;width:88%}}.bub{background:#d9fdd3;color:#10220f;border-radius:22px 22px 4px 22px;padding:22px 24px;white-space:pre-line;font-size:17px;margin-bottom:18px;overflow-wrap:anywhere}.book .btn{background:var(--tc);color:var(--dark);width:100%}:root{--tc:#ffc21f}[data-c="0"]{--tc:#ffa9c6}[data-c="2"]{--tc:#ffb9d6}.sm{font-size:14px;margin-top:10px;opacity:.85}
+@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="book sec" id="reserver"><div class="in"><h2>Trois jours ou trois semaines</h2><div class="bk"><div><form id="f"><label for="car">Voiture<select id="car"><option value="0">Citadine</option><option value="1" selected>Berline</option><option value="2">SUV</option></select></label><label for="lieu">Prise en charge<select id="lieu"><option>Agence, centre-ville</option><option>Aéroport Mohammed V</option><option>Gare Casa-Voyageurs</option></select></label><label for="d1">Départ<input type="date" id="d1"></label><label for="d2">Retour<input type="date" id="d2"></label><label for="nom">Votre nom<input id="nom" autocomplete="name" placeholder="Nom et prénom"></label></form></div><div><p class="bub" id="msg"></p><button class="btn" id="cp" type="button">Copier le message</button><p class="sm">Sur le vrai site, ce bouton ouvre WhatsApp avec le message déjà écrit.</p></div></div><div class="sum"><div><p class="tot an" id="tot"></p><p id="det"></p></div><img id="mini" src="img/car-berline.webp" alt=""></div></div></section>
+<style>
+[data-c="0"] footer{--on:#fff0f5!important}.cond{margin-top:36px}.cond div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 40px;align-items:baseline;border-top:3px solid var(--ink);padding-block:20px}.cond h3{font-size:clamp(28px,4.4vw,56px)}.cond p{font-size:19px}@media(max-width:600px){.cond div{grid-template-columns:minmax(0,1fr)}}
+footer{--on:#1d0f07;background:var(--big);color:var(--on);padding-block:46px 30px;overflow:clip}footer .g{white-space:nowrap;line-height:1.15;width:max-content}footer p{font-weight:600;margin-top:16px}
+</style>
+<section class="sec in" id="conditions"><h2>Avant de partir</h2><div class="cond"><div><h3 class="an">Documents</h3><p>Permis de conduire et CIN ou passeport.</p></div><div><h3 class="an">Caution</h3><p>Montant indiqué ici, par catégorie de voiture.</p></div><div><h3 class="an">Livraison</h3><p>À l’agence, à l’aéroport ou à la gare.</p></div><div><h3 class="an">Annulation</h3><p>Vos délais et conditions, écrits clairement.</p></div></div></section></main>
+<footer class="in"><div class="g an" id="g" data-n>Votre Agence</div><p>Votre adresse, Casablanca. Vos horaires d’ouverture.</p><p>Démo réalisée par Othmane Soghri. Nom, voitures et prix donnés en exemple. Photos : Brian Kungu et Elena Mozhvilo, Unsplash.</p></footer>
+<script>{
+// ---- À CHANGER POUR CHAQUE CLIENT : nom, voitures, prix (couleurs en haut du CSS) ----
+let NOM='Votre Agence';
+const C=[['Citadine',400,'5 places, manuelle','citadine'],['Berline',600,'5 places, automatique, grand coffre','berline'],['SUV',1300,'7 places, automatique','suv']];
+// --------------------------------------------------------------------------------------
+const $=i=>document.getElementById(i),R=document.documentElement,dh=n=>n.toLocaleString('fr-FR')+' DH',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mv=(el,k,o)=>!still&&el.animate?el.animate(k,{easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards',...o}):null;
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),plus=(s,n)=>{const[a,b,c]=s.split('-').map(Number);return iso(new Date(a,b-1,c+n))},fr=s=>s.split('-').reverse().join('/');
+$('liste').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}" data-go="1"><img src="img/${c[3]}-s.jpg" alt=""><h3 class="an">${c[0]}</h3><p>${c[2]}</p><p><b>${dh(c[1])}</b> par jour</p></button>`).join('');
+const now=iso(new Date());$('d1').min=now;$('d1').value=plus(now,1);$('d2').value=plus(now,4);
+const imgs=[...$('cars').querySelectorAll('img')];let last=-1,leave=null;
+const drive=(k,first)=>{
+ $('word').innerHTML=[...C[k][0]].map(l=>`<span>${l}</span>`).join('');
+ [...$('word').children].forEach((s,i)=>{const t=getComputedStyle(s).transform,b=t==='none'?'':t;mv(s,[{transform:'translateY(110%) '+b},{transform:'translateY(0) '+b}],{duration:750,delay:(first?150:60)+i*45})});
+ leave?.();const old=last>=0?imgs[last]:null,nw=imgs[k];imgs.forEach(m=>m.classList.toggle('on',m===nw));
+ if(old&&!still){old.style.visibility='visible';const a=mv(old,[{transform:'none'},{transform:'translateX(190%)'}],{duration:520,easing:'cubic-bezier(.6,0,.9,.4)',fill:'none'});leave=()=>{a.cancel();old.style.visibility='';leave=null};a.onfinish=()=>leave?.()}
+ mv(nw,[{transform:'translateX(-190%)'},{transform:'translateX(1.5%) rotate(1deg)',offset:.72},{transform:'none'}],{duration:1150,delay:first?350:260,easing:'cubic-bezier(.2,.75,.3,1)'});
+ mv($('cars').querySelector('i'),[{opacity:0},{opacity:0,offset:.5},{opacity:1}],{duration:1300,delay:first?350:200});last=k};
+let shown=0,raf=0;const count=to=>{cancelAnimationFrame(raf);const el=$('tot'),from=shown,end=()=>{shown=to;el.textContent=dh(to)};if(still||document.hidden||!from||from===to)return end();const t0=performance.now(),f=t=>{const q=Math.min(1,Math.max(0,(t-t0)/650));if(q>=1)return end();shown=Math.round((from+(to-from)*(1-(1-q)**3))/10)*10;el.textContent=dh(shown);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const fit=()=>{const g=$('g');g.style.fontSize='100px';const s=getComputedStyle(g.parentNode),w=g.parentNode.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);g.style.fontSize=Math.min(420,100*w/g.offsetWidth)+'px'};
+const roll=()=>{if(!still)$('run').style.transform=`translateX(${-60-scrollY*.55%($('run').firstChild.offsetWidth*2||1)}px)`};
+const brand=()=>{NOM=$('ag').value.trim()||'Votre Agence';document.querySelectorAll('[data-n]').forEach(e=>e.textContent=NOM);$('run').replaceChildren(...Array.from({length:14},(_,i)=>{const s=document.createElement('span');s.textContent=NOM;if(i%2)s.style.opacity=.45;return s}));fit();roll()};
+const up=()=>{const k=+$('car').value,c=C[k],a=$('d1').value;if(k!==last){R.dataset.c=k;const f=last<0;drive(k,f);$('mini').src=`img/car-${c[3]}.webp`;if(!f)mv($('mini'),[{transform:'translateX(-60%)',opacity:0},{transform:'none',opacity:1}],{duration:700})}$('pick').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('pj').textContent=dh(c[1]);
+ if(!a)return;$('d2').min=plus(a,1);if(!$('d2').value||$('d2').value<=a)$('d2').value=plus(a,1);const b=$('d2').value,n=Math.round((Date.parse(b)-Date.parse(a))/864e5),nm=$('nom').value.trim();count(n*c[1]);
+ $('det').textContent=`${c[0]}, ${n} jour${n>1?'s':''} à ${dh(c[1])}`;$('msg').textContent=`Bonjour ${NOM}, je voudrais réserver :\n${c[0]}, du ${fr(a)} au ${fr(b)}\nPrise en charge : ${$('lieu').value}\nTotal estimé : ${dh(n*c[1])}${nm?'\nNom : '+nm:''}`};
+document.addEventListener('input',e=>{if(e.target.id==='ag')brand();up()});$('f').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){$('car').value=b.dataset.i;up();if(b.dataset.go)scrollTo({top:0,behavior:still?'auto':'smooth'})}});
+$('cp').addEventListener('click',async()=>{let m='Message copié';try{await navigator.clipboard.writeText($('msg').textContent)}catch{m='Sélectionnez le texte pour le copier'}$('cp').textContent=m;setTimeout(()=>$('cp').textContent='Copier le message',2200)});
+addEventListener('scroll',roll,{passive:true});addEventListener('resize',fit);document.fonts?.ready.then(fit);
+const ids=['ag','car','d1','d2','lieu','nom'],h=window.claude?.hot;h?.snapshot?.(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));
+const start=d=>{for(const i of ids)if(d?.[i])$(i).value=d[i];brand();up()};brand();up();h?.ready?h.ready(start):start(h?.data);
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{let j=0;for(const e of es)if(e.isIntersecting){io.unobserve(e.target);mv(e.target,[{opacity:0,translate:'0 60px'},{opacity:1,translate:'0 0'}],{duration:800,delay:j++*110})}});document.querySelectorAll('main h2,.pile button,.cond div,#msg').forEach(e=>io.observe(e))}
+}</script></body></html>
